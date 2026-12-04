@@ -144,6 +144,8 @@ html.no-webgl .final-slot .fallback { inset: auto; position: static; width: 60%;
 /* ---------- how it works (pinned, the peak) ---------- */
 .how { background: var(--navy-dark); height: 520vh; color: #fff; }
 .how .pin { align-items: stretch; }
+/* When it opens the page, the map runs up under the transparent nav. */
+.how.first { margin-top: -80px; }
 .how-ui { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: 340px 1fr 260px; grid-template-rows: auto 1fr auto; gap: 0 32px; padding-top: 112px; padding-bottom: 48px; pointer-events: none; }
 .how-ui a, .how-ui button { pointer-events: auto; }
 .how-head { grid-column: 1 / 3; }

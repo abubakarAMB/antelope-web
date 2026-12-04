@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const cols = [
-  { h: "Antelope", links: [["How it works", "#how"], ["Categories", "#categories"], ["Areas we serve", "#areas"], ["Safety and trust", "#problem"]] },
+  { h: "Antelope", links: [["How it works", "#how"], ["Areas we serve", "#areas"], ["Why Antelope", "#why"]] },
   { h: "Partners", links: [["For vendors", "#partners"], ["Ride with Antelope", "#partners"]] },
   { h: "Help", links: [["Support", "#footer"], ["FAQs", "#footer"], ["Refund policy", "#footer"], ["Terms", "#footer"], ["Privacy", "#footer"]] },
 ];

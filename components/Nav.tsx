@@ -6,7 +6,6 @@ import { Icon } from "./Icon";
 
 const links = [
   { href: "#how", label: "How it works" },
-  { href: "#categories", label: "Categories" },
   { href: "#areas", label: "Areas we serve" },
   { href: "#partners", label: "For vendors" },
   { href: "#partners", label: "Ride with us" },

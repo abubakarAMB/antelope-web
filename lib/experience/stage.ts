@@ -252,6 +252,7 @@ export class Stage {
     }
 
     // ---- hero phone ----
+    this.phone.visible = false;
     if (this.heroPhone) {
       const rc = this.heroPhone.getBoundingClientRect();
       const on = rc.bottom > 0 && rc.top < this.h;

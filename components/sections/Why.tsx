@@ -4,7 +4,7 @@ import { Icon } from "../Icon";
 
 export function Why() {
   return (
-    <section className="why" data-nav="light">
+    <section className="why" id="why" data-nav="light">
       <div className="wrap">
         <h2 className="h2 reveal">Why choose Antelope?</h2>
         <div className="ben">

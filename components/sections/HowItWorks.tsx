@@ -3,14 +3,15 @@ import { Anchor } from "../Anchor";
 import { Icon } from "../Icon";
 
 /** The peak: a pinned 3D city where scrolling drives the order to the door. */
-export function HowItWorks() {
+export function HowItWorks({ first = false }: { first?: boolean }) {
+  const Heading = first ? "h1" : "h2";
   return (
-    <section className="how dark" id="how" data-nav="dark">
+    <section className={first ? "how dark first" : "how dark"} id="how" data-nav="dark">
       <div className="pin">
         <Anchor kind="box" className="how-a" scale={0} open={0} items={0} spin={0} />
         <div className="wrap how-ui">
           <div className="how-head">
-            <h2 className="h2">How Antelope works</h2>
+            <Heading className="h2">How Antelope works</Heading>
             <p className="lead">Four simple steps from your phone to your door.</p>
           </div>
           <ol className="steps">

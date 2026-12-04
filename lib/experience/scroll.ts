@@ -50,7 +50,7 @@ export function initScroll(state: SharedState): () => void {
   ctx.add(() => {
     // ---- hero entrance ----
     const words = $$(".hero h1 .w > span");
-    if (!reduced) {
+    if (!reduced && words.length) {
       gsap.timeline({ delay: 0.15 })
         .fromTo(words, { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.07 })
         .to(".hero .rise", { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.1 }, 0.45);
@@ -133,7 +133,7 @@ export function initScroll(state: SharedState): () => void {
     }
 
     // ---- categories flip up in 3D ----
-    if (!reduced) {
+    if (!reduced && $(".cats")) {
       gsap.from(".cat", {
         rotateX: -70, y: 60, opacity: 0, transformOrigin: "50% 100%", duration: 1.1, ease: "expo.out", stagger: { each: 0.08, grid: [2, 3], from: "start" },
         scrollTrigger: { trigger: ".cats", start: "top 80%" },
@@ -212,7 +212,7 @@ export function initScroll(state: SharedState): () => void {
     }
 
     // ---- trust: code digits flip in ----
-    if (!reduced) {
+    if (!reduced && $(".rider")) {
       gsap.from(".code .d b", { rotateX: -90, opacity: 0, duration: 0.8, ease: "back.out(2)", stagger: 0.1, scrollTrigger: { trigger: ".rider", start: "top 70%" } });
       gsap.from(".rider .chk li", { x: 30, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: ".rider", start: "top 75%" } });
     }
