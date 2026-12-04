@@ -256,10 +256,18 @@ export class City {
     return g;
   }
 
+  private size = { w: 0, h: 0 };
+
   setSize(w: number, h: number) {
+    if (w === this.size.w && h === this.size.h) return;
+    this.size = { w, h };
     this.camera.aspect = w / h;
-    // Portrait screens need a wider vertical view to keep the route in frame.
-    this.camera.fov = w / h < 0.8 ? 52 : 38;
+    const portrait = w / h < 0.8;
+    // Portrait screens need a wider vertical view to keep the route in frame,
+    // and the subject sits lower so the heading has clear sky above it.
+    this.camera.fov = portrait ? 56 : 38;
+    if (portrait) this.camera.setViewOffset(w, h, 0, -h * 0.09, w, h);
+    else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
   }
 

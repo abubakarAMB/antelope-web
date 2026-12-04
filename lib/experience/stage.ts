@@ -48,6 +48,9 @@ export class Stage {
   private disposed = false;
   private readonly cleanups: (() => void)[] = [];
   private ready = false;
+  private sized = false;
+  private headEl: HTMLElement | null = null;
+  private etaEl: HTMLElement | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly state: SharedState) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -59,6 +62,8 @@ export class Stage {
     this.howPin = document.querySelector<HTMLElement>(".how .pin");
     this.heroPhone = document.querySelector<HTMLElement>('[data-anchor="phone"]');
     this.labels = { store: document.querySelector(".store-l"), home: document.querySelector(".home-l") };
+    this.headEl = document.querySelector(".how-head");
+    this.etaEl = document.querySelector(".eta");
   }
 
   async init() {
@@ -143,11 +148,17 @@ export class Stage {
   }
 
   private resize() {
-    this.w = window.innerWidth;
-    this.h = window.innerHeight;
+    // The canvas is sized by CSS to the large viewport (100lvh), so it stays put
+    // while a phone's URL bar slides in and out. Only re-allocate on a real change.
+    const w = this.canvas.clientWidth || window.innerWidth;
+    const h = this.canvas.clientHeight || window.innerHeight;
+    if (w === this.w && Math.abs(h - this.h) < 2 && this.sized) return;
+    this.sized = true;
+    this.w = w;
+    this.h = h;
     const dpr = Math.min(window.devicePixelRatio, this.w < 900 ? 1.5 : 2);
     this.renderer.setPixelRatio(dpr);
-    this.renderer.setSize(this.w, this.h, true);
+    this.renderer.setSize(this.w, this.h, false);
     this.camera.aspect = this.w / this.h;
     this.camera.position.set(0, 0, CAM_Z);
     this.camera.updateProjectionMatrix();
@@ -204,6 +215,14 @@ export class Stage {
     (Object.keys(a.pose) as (keyof Pose)[]).forEach((key) => {
       out[key] = THREE.MathUtils.lerp(a.pose[key], b.pose[key], t);
     });
+    // Going to or from a hidden anchor, the box grows or shrinks where it is
+    // visible instead of travelling across the copy in between.
+    const anchorAt = a.pose.scale < 0.01 ? b.pose : b.pose.scale < 0.01 ? a.pose : null;
+    if (anchorAt) {
+      out.x = anchorAt.x;
+      out.y = anchorAt.y;
+      out.size = anchorAt.size;
+    }
     // Shrink through the middle of long trips so it never sits on copy. Narrow
     // screens and reduced motion have no free margin, so the box vanishes in transit.
     const vanish = this.state.reduced || this.w < 900 ? 1 : 0.35;
@@ -301,10 +320,15 @@ export class Stage {
       if (!el) return;
       const v = world.project(this.city.camera);
       // Labels live inside the sticky frame, so coordinates are frame-relative.
-      const x = ((v.x + 1) / 2) * rc.width;
+      const half = el.offsetWidth / 2 + 12;
+      const x = Math.min(rc.width - half, Math.max(half, ((v.x + 1) / 2) * rc.width));
       const y = ((1 - v.y) / 2) * rc.height;
+      // Hide a label that would sit on the heading, the minutes counter or the steps.
+      const top = this.headEl ? this.headEl.getBoundingClientRect().bottom - rc.top + el.offsetHeight + 16 : 0;
+      const bottom = this.etaEl ? this.etaEl.getBoundingClientRect().top - rc.top - 8 : rc.height;
+      const inBand = y > top && y < bottom;
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -130%)`;
-      el.style.opacity = String(v.z < 1 ? alpha : 0);
+      el.style.opacity = String(v.z < 1 && inBand ? alpha : 0);
     };
     const p = this.state.how;
     put(this.labels.store, this.city.storePoint, smoothstep(0.08, 0.16, p) * (1 - smoothstep(0.5, 0.58, p)));

@@ -16,6 +16,7 @@
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
+html { -webkit-tap-highlight-color: transparent; }
 body { font-family: var(--font-poppins), system-ui, sans-serif; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -32,15 +33,15 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
 
 /* ---------- stacking: section grounds < 3D canvas < content ---------- */
-#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; display: block; }
+#stage { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; display: block; }
 main > section > *, footer > *, .ann, .nav { position: relative; z-index: 1; }
 .anchor { position: absolute; pointer-events: none; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 26px; border-radius: 16px; font: 600 16px/1 var(--font-poppins), sans-serif; white-space: nowrap; transition: transform .35s var(--ease), background-color .25s, box-shadow .35s var(--ease); }
-.btn:hover { transform: translateY(-2px); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
 .btn:active { transform: translateY(0) scale(.98); }
-.btn .ic { transition: transform .35s var(--ease); } .btn:hover .ic { transform: translateX(3px); }
+.btn .ic { transition: transform .35s var(--ease); } @media (hover: hover) { .btn:hover .ic { transform: translateX(3px); } }
 .btn.sm { height: 46px; padding: 0 20px; font-size: 15px; border-radius: 13px; }
 .btn.orange { background: var(--orange); color: var(--navy); box-shadow: 0 6px 18px -8px rgba(248,117,0,.7); }
 .btn.orange:hover { background: #ffa556; box-shadow: 0 12px 26px -10px rgba(248,117,0,.75); }
@@ -135,7 +136,7 @@ html.no-webgl .final-slot .fallback { inset: auto; position: static; width: 60%;
 .cat { background: var(--bg); border-radius: 22px; padding: 26px 22px 24px; min-height: 180px; display: flex; flex-direction: column; transform-style: preserve-3d; }
 /* Hover transitions switch on only after the entrance, so they never fight the scroll animation. */
 .cat.in, .bc.in, html:not(.js) .cat, html:not(.js) .bc { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
-.cat:hover { transform: translateY(-6px) rotateX(6deg); box-shadow: 0 24px 40px -24px rgba(18,26,91,.45); }
+@media (hover: hover) { .cat:hover { transform: translateY(-6px) rotateX(6deg); box-shadow: 0 24px 40px -24px rgba(18,26,91,.45); } }
 .cat > .ic { color: var(--fg); font-size: 30px; margin-bottom: auto; }
 .cat b { font-size: 18px; margin-top: 30px; }
 .cat span { font-size: 14px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
@@ -148,7 +149,9 @@ html.no-webgl .final-slot .fallback { inset: auto; position: static; width: 60%;
 .how.first { margin-top: -80px; }
 .how-ui { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: 340px 1fr 260px; grid-template-rows: auto 1fr auto; gap: 0 32px; padding-top: 112px; padding-bottom: 48px; pointer-events: none; }
 .how-ui a, .how-ui button { pointer-events: auto; }
-.how-head { grid-column: 1 / 3; }
+.how-head { grid-column: 1 / 3; position: relative; }
+/* A scrim only behind the heading, so the city stays bright everywhere else. */
+.how-head::before { content: ""; position: absolute; inset: -140px -60vw -40px; background: linear-gradient(rgba(12,18,69,.85), rgba(12,18,69,.55) 60%, rgba(12,18,69,0)); z-index: -1; pointer-events: none; }
 .how-head .lead { margin-top: 10px; }
 .steps { grid-column: 1; grid-row: 2; align-self: center; display: grid; gap: 10px; }
 .st { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: rgba(12,18,69,.55); border: 1px solid rgba(120,131,216,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .5s, border-color .5s, transform .6s var(--ease), opacity .5s; opacity: .55; }
@@ -179,7 +182,7 @@ html.no-webgl .final-slot .fallback { inset: auto; position: static; width: 60%;
 .why { background: var(--grey); padding: var(--section) 0; }
 .ben { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; perspective: 1200px; }
 .bc { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 30px 26px 32px; }
-.bc:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -28px rgba(18,26,91,.4); }
+@media (hover: hover) { .bc:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -28px rgba(18,26,91,.4); } }
 .bc .bi { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-size: 24px; }
 .bc h3 { font-size: 19px; margin-top: 56px; line-height: 1.3; }
 .bc p { font-size: 15px; color: var(--muted); margin-top: 8px; }
@@ -264,7 +267,7 @@ html.no-webgl .final-slot .fallback { inset: auto; position: static; width: 60%;
 .final .ctas { flex-direction: column; align-items: flex-start; }
 .final .row { display: flex; gap: 12px; flex-wrap: wrap; }
 .store { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 14px; border-radius: 14px; background: #fff; color: #000; transition: transform .35s var(--ease); }
-.store:hover { transform: translateY(-2px); }
+@media (hover: hover) { .store:hover { transform: translateY(-2px); } }
 .store .ic svg { width: 26px; height: 26px; }
 .store small { display: block; font-size: 10px; line-height: 1; opacity: .75; }
 .store b { display: block; color: #000; font-size: 17px; line-height: 1.15; }
@@ -358,8 +361,13 @@ footer .bot { display: flex; justify-content: space-between; margin-top: 60px; p
 
 /* revealed state (set after the entrance finishes), and hover lifts that must win over it */
 .js .reveal.in, .js .rise.in { opacity: 1; transform: none; }
-.js .bc.reveal.in:hover { transform: translateY(-6px); }
+@media (hover: hover) { .js .bc.reveal.in:hover { transform: translateY(-6px); } }
 
 /* The CTA card's navy ground must paint below the 3D canvas so the sealed box shows on it. */
 .final > .wrap, .final .box { position: static; }
 .final .box > * { position: relative; z-index: 1; }
+
+/* Phones: a scrim behind the counter and steps, painted under the UI but over the city. */
+@media (max-width: 900px) {
+  .how .pin::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(rgba(12,18,69,0), rgba(12,18,69,.8) 45%, rgba(12,18,69,.92)); pointer-events: none; }
+}
