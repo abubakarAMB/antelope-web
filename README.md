@@ -25,3 +25,16 @@ Navy, orange, purple and grey from the guide only; Poppins SemiBold/Regular; the
 ## Not wired yet
 
 Waitlist sign-up, app store links, Help/FAQ/legal pages, and the vendors and riders pages (designs exist in `design/website-design/`).
+
+## Deploy (Cloudflare Workers)
+
+The site is a static export (`output: "export"` → `out/`) served as Workers static assets, configured in `wrangler.jsonc`.
+
+```bash
+npm run deploy     # next build && wrangler deploy
+npm run preview    # build, then serve locally on the Workers runtime
+```
+
+Live: https://antelope-web.abubakarbalamusa1.workers.dev
+
+If the site later needs server rendering or API routes, move to the OpenNext Cloudflare adapter (`@opennextjs/cloudflare`) instead of the static export.
